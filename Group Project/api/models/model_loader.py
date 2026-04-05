@@ -1,4 +1,4 @@
-from . import customers, orders, order_details, menu_items, payments, reviews, promotions, resources
+from . import customers, orders, order_details, menu_items, payments, reviews, promotions, resources, sandwiches, recipes
 from ..dependencies.database import engine
 
 def index():
@@ -10,3 +10,5 @@ def index():
     reviews.Base.metadata.create_all(engine)
     promotions.Base.metadata.create_all(engine)
     resources.Base.metadata.create_all(engine)
+    sandwiches.Base.metadata.create_all(engine)
+    recipes.Base.metadata.create_all(engine)
