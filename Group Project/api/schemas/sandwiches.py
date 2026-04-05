@@ -9,7 +9,8 @@ class SandwichBase(BaseModel):
 
 
 class SandwichCreate(SandwichBase):
-    pass
+    sandwich_name: str
+    price: float
 
 
 class SandwichUpdate(BaseModel):
