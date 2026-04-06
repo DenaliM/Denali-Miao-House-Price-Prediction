@@ -3,14 +3,14 @@ from typing import Optional
 from pydantic import BaseModel
 from .sandwiches import Sandwich
 
-
 class OrderDetailBase(BaseModel):
-    amount: int
+    order_id: int
+    sandwich_id: Optional[int]
+    amount: int = 1
 
 
 class OrderDetailCreate(OrderDetailBase):
-    order_id: int
-    sandwich_id: int
+    pass
 
 class OrderDetailUpdate(BaseModel):
     order_id: Optional[int] = None
@@ -19,9 +19,9 @@ class OrderDetailUpdate(BaseModel):
 
 
 class OrderDetail(OrderDetailBase):
-    id: int
-    order_id: int
-    sandwich: Sandwich = None
+    id: Optional[int]
+    order_id: Optional[int]
+    sandwich: Optional[Sandwich] = None
 
     class ConfigDict:
-        from_attributes = True
+        orm_mode = True

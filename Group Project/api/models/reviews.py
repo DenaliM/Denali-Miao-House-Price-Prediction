@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, ForeignKey, String
+from sqlalchemy.orm import relationship
 from ..dependencies.database import Base
 
 class Review(Base):
@@ -6,6 +7,9 @@ class Review(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     customer_id = Column(Integer, ForeignKey("customers.id"))
-    menu_item_id = Column(Integer, ForeignKey("menu_items.id"))
+    sandwich_id = Column(Integer, ForeignKey("sandwiches.id"))
     rating = Column(Integer)
     review_text = Column(String(300))
+
+    customer = relationship("Customer", back_populates="reviews")
+    sandwich = relationship("Sandwich", back_populates="reviews")

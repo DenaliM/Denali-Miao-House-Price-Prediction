@@ -1,6 +1,5 @@
 from sqlalchemy import Column, ForeignKey, Integer, String, DECIMAL, DATETIME
 from sqlalchemy.orm import relationship
-from datetime import datetime
 from ..dependencies.database import Base
 
 class OrderDetail(Base):
@@ -8,7 +7,7 @@ class OrderDetail(Base):
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     order_id = Column(Integer, ForeignKey("orders.id"))
-    sandwich_id = Column(Integer, ForeignKey("sandwiches.id"))
+    sandwich_id = Column(Integer, ForeignKey("sandwiches.id"), nullable=True)
     amount = Column(Integer, index=True, nullable=False)
 
     sandwich = relationship("Sandwich", back_populates="order_details")

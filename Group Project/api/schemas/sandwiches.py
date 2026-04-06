@@ -1,11 +1,12 @@
+from pydantic import BaseModel
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel
-
 
 class SandwichBase(BaseModel):
     sandwich_name: str
     price: float
+    category: Optional[str]
+    calories: Optional[int]
 
 
 class SandwichCreate(SandwichBase):
@@ -14,8 +15,8 @@ class SandwichCreate(SandwichBase):
 
 
 class SandwichUpdate(BaseModel):
-    sandwich_name: Optional[str] = None
-    price: Optional[float] = None
+    sandwich_name: str
+    price: float
 
 
 class Sandwich(SandwichBase):

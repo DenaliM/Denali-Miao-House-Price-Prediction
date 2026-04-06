@@ -16,3 +16,15 @@ def create(request: schema.SandwichCreate, db: Session = Depends(get_db)):
 @router.get("/", response_model=list[schema.Sandwich])
 def read_all(db: Session = Depends(get_db)):
     return controller.read_all(db)
+
+@router.get("/{review_id}", response_model=schema.Sandwich)
+def read_one(sandwich_id: int, db: Session = Depends(get_db)):
+    return controller.read_one(db, sandwich_id=sandwich_id)
+
+@router.put("/{review_id}", response_model=schema.Sandwich)
+def update(sandwich_id: int, request: schema.SandwichCreate, db: Session = Depends(get_db)):
+    return controller.update(db=db, sandwich_id=sandwich_id, request=request)
+
+@router.delete("/{review_id}")
+def delete(sandwich_id: int, db: Session = Depends(get_db)):
+    return controller.delete(db=db, sandwich_id=sandwich_id)

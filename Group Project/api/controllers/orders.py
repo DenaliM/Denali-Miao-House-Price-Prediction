@@ -6,10 +6,12 @@ from sqlalchemy.exc import SQLAlchemyError
 
 def create(db: Session, request):
     new_item = model.Order(
+        customer_id=request.customer_id,
         customer_name=request.customer_name,
         description=request.description,
-        status = "pending",
-        total_price = 0.00
+        status = request.status,
+        tracking_number=request.tracking_number,
+        total_price = request.total_price
     )
 
     try:
@@ -27,7 +29,7 @@ def read_all(db: Session):
     try:
         result = db.query(model.Order).all()
     except SQLAlchemyError as e:
-        error = str(e.__dict__['orig'])
+        error = str(e)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=error)
     return result
 
