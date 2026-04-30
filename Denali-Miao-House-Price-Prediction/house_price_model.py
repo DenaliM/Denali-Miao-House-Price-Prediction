@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 
 
 # Load Dataset
-df = pd.read_csv("uk_house_prices.csv")
+df = pd.read_csv("UK_House_Price_Prediction_dataset_2015_to_2024.csv")
 
 print("Dataset Shape:", df.shape)
 print(df.head())
@@ -31,7 +31,7 @@ df = df.drop(columns=[col for col in drop_cols if col in df.columns])
 # Encode Categorical Data
 label_encoders = {}
 
-categorical_cols = df.select_dtypes(include=["object"]).columns
+categorical_cols = df.select_dtypes(include=["string"]).columns
 
 for col in categorical_cols:
     le = LabelEncoder()
